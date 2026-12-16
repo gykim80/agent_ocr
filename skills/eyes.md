@@ -1,29 +1,29 @@
-# /eyes — 로컬 이미지 분석
+# /ocr — 로컬 이미지 분석
 
 이미지를 로컬에서 분석하여 구조화된 Markdown 텍스트를 생성합니다.
 LLM에 이미지를 직접 전송하지 않으므로 비용 $0.
 
 ## Usage
 ```
-/eyes <이미지경로> [커스텀 프롬프트]
+/ocr <이미지경로> [커스텀 프롬프트]
 ```
 
 ## Examples
 ```
-/eyes screenshot.png
-/eyes error.png "에러 내용 분석"
-/eyes diagram.png "아키텍처 관계 설명"
-/eyes ui.png --layer 2
+/ocr screenshot.png
+/ocr error.png "에러 내용 분석"
+/ocr diagram.png "아키텍처 관계 설명"
+/ocr ui.png --layer 2
 ```
 
 ## Instructions
 
-사용자가 `/eyes`를 호출하면, 아래 단계를 수행하라:
+사용자가 `/ocr`를 호출하면, 아래 단계를 수행하라:
 
 1. 인자에서 이미지 경로와 선택적 프롬프트를 파싱한다.
 2. Bash 도구로 다음 명령을 실행한다:
    ```bash
-   cd /Users/andrew.kim/Desktop/eyes && python -m eyes "<이미지경로>" "<프롬프트>"
+   python -m eyes "<이미지경로>" "<프롬프트>"
    ```
    - 프롬프트가 없으면 두 번째 인자를 생략한다.
    - `--layer 1|2|3` 옵션이 있으면 해당 레이어를 강제 사용한다.
@@ -54,7 +54,7 @@ python -m eyes "<이미지>" --florence-weights "OmniParser/weights/icon_caption
 
 ## 설치 상태 확인
 ```bash
-cd /Users/andrew.kim/Desktop/eyes && python -c "
+python -c "
 import eyes; print('eyes OK')
 try:
     from ultralytics import YOLO; print('YOLO OK')
